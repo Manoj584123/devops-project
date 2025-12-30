@@ -4,16 +4,14 @@ trigger:
 pool:
   vmImage: ubuntu-latest
 
-variables:
-  imageName: manu988/simple-app
-
 steps:
 - task: Docker@2
   displayName: Build and Push Docker Image
   inputs:
-    command: buildAndPush
-    repository: $(imageName)
-    dockerfile: Dockerfile
-    containerRegistry: DockerHubServiceConnection
+    containerRegistry: 'dockerhub-connection'
+    repository: 'manu988/simple-app'
+    command: 'buildAndPush'
+    Dockerfile: 'simple-app/Dockerfile'
+    buildContext: 'simple-app'
     tags: |
       latest
